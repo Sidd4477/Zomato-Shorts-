@@ -1,0 +1,30 @@
+:root {
+  --bg: #f6f7fb;
+  /* Soft warm card background to add subtle personality */
+  --card-bg: #fff7f5;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #ff3b30;
+  --input-bg: #ffffff;
+  --input-border: #e6e9ef;
+  --btn-bg: var(--accent);
+  --btn-text: #ffffff;
+  --ghost-bg: transparent;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --bg: #0b0f14;
+  --card-bg: #0f1720;
+    --text: #e6eef6;
+    --muted: #9aa7b8;
+    --accent: #ff6b5f;
+    --input-bg: #0b1220;
+    --input-border: #1f2a37;
+    --btn-bg: var(--accent);
+    --btn-text: #0b0f14;
+    --ghost-bg: transparent;
+    --shadow: 0 8px 24px rgba(2,6,23,0.6);
+  }
+}

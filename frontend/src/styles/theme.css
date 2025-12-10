@@ -1,0 +1,37 @@
+/* Minimal theme variables used by create-food.css */
+:root {
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+
+  --shadow-md: 0 6px 18px rgba(11,26,41,0.08);
+
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: rgba(245,247,250,0.7);
+  --color-border: rgba(12,18,25,0.06);
+  --color-text: #091224;
+  --color-text-secondary: #6b7280;
+
+  --color-accent: #1677ff;
+  --color-accent-hover: #0f62d9;
+  --color-danger: #e02424;
+
+  --transition-base: 180ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b1221;
+    --color-surface: #0f1724;
+    --color-surface-alt: rgba(255,255,255,0.02);
+    --color-border: rgba(255,255,255,0.04);
+    --color-text: #e6eef8;
+    --color-text-secondary: #9fb0d6;
+  }
+}

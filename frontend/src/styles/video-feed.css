@@ -1,0 +1,130 @@
+/* Video feed: full-screen vertical snap
+   This file contains styles for both older `.video-*` names and the current
+   `.reels-*` names used by `ReelFeed.jsx`. The key is to make each reel use
+   the full mobile viewport and the video use `object-fit: cover` so it fills
+   without letterboxing. We prefer `svh`/`svh` where available to handle
+   mobile browser UI bars, with fallbacks to `100vh`.
+*/
+
+:root {
+  --reel-bg: #000;
+}
+
+/* Container wrappers */
+.reels-page,
+.video-feed {
+  height: 100svh; /* modern mobile viewport unit */
+  min-height: -webkit-fill-available; /* iOS Safari fallback */
+  min-height: 100vh; /* final fallback */
+  overflow: hidden;
+}
+
+.reels-feed,
+.video-feed > .feed,
+.video-feed {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Individual reel / card */
+.reel,
+.video-card {
+  position: relative;
+  height: 100svh;
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: block;
+  background: var(--reel-bg);
+}
+
+/* Video element fills the reel and crops nicely */
+.reel-video,
+.video-bg {
+  width: 100%;
+  height: 100svh;
+  min-height: 100vh;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+/* Prevent transforms from causing blurry playback on some devices */
+.reel-video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Overlay content placed at bottom */
+.reel-overlay,
+.video-overlay {
+  position: absolute;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  pointer-events: auto;
+}
+
+.reel-content .reel-description,
+.video-desc {
+  width: 100%;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.2;
+  /* truncate to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.12));
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.reel-btn,
+.btn.visit {
+  pointer-events: auto;
+  background: #1677ff; /* blue */
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Action bar on the right (likes/comments/bookmark) — keep accessible */
+.reel-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 6;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 640px) {
+  .reel-content .reel-description,
+  .video-desc { font-size: 14px; max-width: 94%; }
+  .reel-actions { bottom: 110px; }
+  .reel-overlay { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 10px; right: 10px; }
+}
+
+/* Accessibility: ensure focusable overlay elements are visible */
+.reel-btn:focus,
+.reel-action:focus {
+  outline: 2px solid rgba(255,255,255,0.9);
+  outline-offset: 2px;
+}
+
